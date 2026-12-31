@@ -10,8 +10,9 @@ LEAGUES = [
 
 today = date.today().isoformat()
 url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={today}&s=Soccer"
+req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
 
-with urllib.request.urlopen(url) as r:
+with urllib.request.urlopen(req) as r:
     data = json.load(r)
 
 events = data.get("events") or []
